@@ -64,12 +64,8 @@ spec:
                 export DEBIAN_FRONTEND=noninteractive
                 apt-get update
                 apt-get install -y --no-install-recommends \
-                  avahi-daemon \
                   cups-backend-bjnp \
                   printer-driver-gutenprint
-                mkdir -p /run/dbus
-                dbus-daemon --system --fork
-                avahi-daemon --daemonize
 
                 /usr/sbin/cupsd -f &
                 cupsd_pid=$!
@@ -130,6 +126,14 @@ spec:
           - backendRefs:
               - identifier: app
     persistence:
+      host-dbus:
+        type: hostPath
+        hostPath: /run/dbus/system_bus_socket
+        hostPathType: Socket
+        advancedMounts:
+          cups:
+            app:
+              - path: /run/dbus/system_bus_socket
       config:
         enabled: true
         forceRename: cups-config
