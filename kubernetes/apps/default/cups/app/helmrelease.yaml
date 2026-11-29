@@ -67,11 +67,13 @@ spec:
                   cups-backend-bjnp \
                   printer-driver-gutenprint
 
+                sed -i '/^[[:space:]]*BrowseDNSSDSubTypes[[:space:]]/Id' /etc/cups/cupsd.conf
+                printf '\nBrowseDNSSDSubTypes _print,_universal\n' >> /etc/cups/cupsd.conf
                 /usr/sbin/cupsd -f &
                 cupsd_pid=$!
                 trap 'kill -TERM "$cupsd_pid"; wait "$cupsd_pid"; exit' TERM INT
                 until [ -S /run/cups/cups.sock ]; do sleep 1; done
-                cupsctl --share-printers BrowseDNSSDSubTypes=_print,_universal
+                cupsctl --share-printers
                 wait "$cupsd_pid"
             env:
               TZ: Europe/Berlin
