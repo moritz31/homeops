@@ -71,7 +71,7 @@ spec:
                 cupsd_pid=$!
                 trap 'kill -TERM "$cupsd_pid"; wait "$cupsd_pid"; exit' TERM INT
                 until [ -S /run/cups/cups.sock ]; do sleep 1; done
-                cupsctl --share-printers
+                cupsctl --share-printers BrowseDNSSDSubTypes=_print,_universal
                 wait "$cupsd_pid"
             env:
               TZ: Europe/Berlin
