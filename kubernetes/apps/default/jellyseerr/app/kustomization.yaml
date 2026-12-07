@@ -6,6 +6,7 @@ namespace: default
 resources:
   - ./helmrelease.yaml
   - ./ocirepository.yaml
+  - ./oidc-secret.sops.yaml
 labels:
   - pairs:
       app.kubernetes.io/name: jellyseerr

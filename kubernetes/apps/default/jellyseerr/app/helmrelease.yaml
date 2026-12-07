@@ -24,11 +24,43 @@ spec:
   values:
     controllers:
       seerr:
+        strategy: Recreate
+        initContainers:
+          configure-oidc:
+            image:
+              repository: ghcr.io/seerr-team/seerr
+              tag: preview-new-oidc
+            env:
+              OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: seerr-oidc
+                    key: client-secret
+            command:
+              - node
+              - -e
+              - |
+                const fs = require('fs');
+                const path = '/app/config/settings.json';
+                const settings = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, 'utf8')) : {};
+                settings.main ??= {};
+                settings.main.oidcLogin = true;
+                settings.network ??= {};
+                settings.network.trustProxy = true;
+                settings.oidc ??= {};
+                settings.oidc.providers ??= [];
+                const provider = {
+                  slug: 'authelia', name: 'Authelia', issuerUrl: 'https://auth.kirstein.me',
+                  clientId: 'seerr', clientSecret: process.env.OIDC_CLIENT_SECRET, newUserLogin: true,
+                };
+                settings.oidc.providers = settings.oidc.providers.filter(p => p.slug !== provider.slug);
+                settings.oidc.providers.push(provider);
+                fs.writeFileSync(path, JSON.stringify(settings, null, 2), { mode: 0o600 });
         containers:
           app:
             image:
               repository: ghcr.io/seerr-team/seerr
-              tag: v3.5.1@sha256:d8fab675b55ad293ded98fd71efcfd46054cbad9746534ae1cc4794a88c0b3be
+              tag: preview-new-oidc
             env:
               TZ: Europe/Berlin
               LOG_LEVEL: "info"

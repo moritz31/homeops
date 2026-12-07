@@ -85,6 +85,19 @@ data:
           access_token_signed_response_alg: 'none'
           userinfo_signed_response_alg: 'none'
           token_endpoint_auth_method: 'client_secret_post' 
+        - client_id: 'seerr'
+          client_name: 'Seerr'
+          client_secret: '$pbkdf2-sha512$310000$WmJzHPSEa/T9ThLbPj7WhQ$7OjzOZ9Dj4geWp1QRj0JYckJI9ReeHGwGCdMSC5Xs6tRLFDfLkUDYJ4ymfod5mBWXq9lGsi4Fa4ApxgbN2rOng'
+          public: false
+          authorization_policy: two_factor
+          consent_mode: implicit
+          redirect_uris:
+            - https://jellyseerr.kirstein.me/login
+            - https://jellyseerr.kirstein.me/profile/settings/linked-accounts
+          scopes: ['openid', 'profile', 'email']
+          response_types: ['code']
+          grant_types: ['authorization_code']
+          token_endpoint_auth_method: client_secret_basic
     notifier:
       disable_startup_check: true
       smtp:
