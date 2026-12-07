@@ -61,8 +61,6 @@ spec:
         type: statefulset
     defaultPodOptions:
       enableServiceLinks: false
-      annotations:
-        homeops.kirstein.me/config-revision: seerr-oidc
     service:
       main:
         controller: authelia
