@@ -6,22 +6,63 @@
     ':disableRateLimiting',
     ':dependencyDashboard',
     ':semanticCommits',
-    ':enablePreCommit',
-    ':automergeDigest',
-    ':automergeBranch',
     'helpers:pinGitHubActionDigests',
-    'github>moritz31/homeops//.github/autoMerge.json5',
   ],
-  platform: 'github',
-  onboarding: false,
-  requireConfig: 'optional',
-  dependencyDashboardTitle: 'Renovate Dashboard 🤖',
+  automerge: false,
+  dependencyDashboard: {
+    title: 'Renovate Dashboard 🤖',
+  },
   suppressNotifications: [
     'prEditedNotification',
     'prIgnoreNotification',
   ],
   rebaseWhen: 'conflicted',
   commitBodyTable: true,
+  packageRules: [
+    {
+      groupName: 'GitHub Actions',
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['minor', 'patch', 'digest', 'pinDigest'],
+    },
+    {
+      groupName: 'Flux bootstrap and manifests',
+      matchPackageNames: ['fluxcd/flux2', 'ghcr.io/fluxcd/flux-manifests'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+    },
+    {
+      groupName: 'app-template',
+      matchPackageNames: [
+        'app-template',
+        'ghcr.io/bjw-s/helm/app-template',
+        'ghcr.io/bjw-s-labs/helm/app-template',
+      ],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+    },
+    {
+      groupName: 'Media services',
+      matchPackageNames: ['jellyfin', 'ghcr.io/seerr-team/seerr', 'radarr', 'sonarr', 'sabnzbd'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+    },
+    {
+      groupName: 'MQTT and Zigbee',
+      matchPackageNames: [
+        'public.ecr.aws/docker/library/eclipse-mosquitto',
+        'ghcr.io/koenkk/zigbee2mqtt',
+        'docker.io/kpetrem/mqtt-exporter',
+      ],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+    },
+    {
+      groupName: 'Monitoring',
+      matchFileNames: ['kubernetes/apps/monitoring/**'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+    },
+    {
+      groupName: 'External DNS and webhook',
+      matchFileNames: ['kubernetes/apps/networking/external-dns/**'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+    },
+  ],
   flux: {
     managerFilePatterns: [
       '/kubernetes/.+\\.ya?ml$/',
