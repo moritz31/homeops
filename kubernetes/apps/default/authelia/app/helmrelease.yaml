@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: ghcr.io/authelia/authelia
-              tag: 4.39.24
+              tag: 4.39.28
             env:
             - name: TZ
               value: Europe/Berlin
