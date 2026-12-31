@@ -1,0 +1,102 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: openhands-pr-triage
+spec:
+  schedule: "20 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 900
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 7200
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          # The Agent Canvas StatefulSet uses a ReadWriteOnce claim.
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      statefulset.kubernetes.io/pod-name: openhands-0
+                  topologyKey: kubernetes.io/hostname
+          initContainers:
+            - name: install-codex
+              image: docker.io/library/node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c
+              workingDir: /tools
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  cp /review/package*.json .
+                  npm ci --cache /cache --prefer-offline --ignore-scripts --no-audit --no-fund
+                  test -x node_modules/.bin/codex
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: review
+                  mountPath: /review
+                  readOnly: true
+                - name: tools
+                  mountPath: /tools
+                - name: openhands
+                  mountPath: /cache
+                  subPath: pr-triage-npm
+          containers:
+            - name: triage
+              image: ghcr.io/openhands/agent-canvas:1.60.0
+              command: ["python3", "-I", "-u", "/review/triage.py"]
+              args: ["--apply"]
+              env:
+                - name: CODEX_HOME
+                  value: /home/openhands/.codex
+                - name: GH_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: openhands-pr-triage
+                      key: GH_TOKEN
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+              volumeMounts:
+                - name: review
+                  mountPath: /review
+                  readOnly: true
+                - name: tools
+                  mountPath: /tools
+                  readOnly: true
+                - name: openhands
+                  mountPath: /home/openhands/.codex
+                  subPath: codex
+                - name: openhands
+                  mountPath: /reports
+                  subPath: workspace/pr-triage
+          volumes:
+            - name: openhands
+              persistentVolumeClaim:
+                claimName: data-openhands-0
+            - name: review
+              configMap:
+                name: openhands-pr-triage
+            - name: tools
+              emptyDir: {}

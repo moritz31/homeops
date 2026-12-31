@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: openhands-pr-triage
+    namespace: openhands
+type: Opaque
+stringData:
+    GH_TOKEN: ENC[AES256_GCM,data:v0Gk5QCDDyqXw2uhOLTWhnnZ4aJ1pqYiBaYDhOzd8GsWKSI6HN3iRBxB7On/9T9ctxP2KgMxAzhxvcoJ5hy38UUwDnlA0t1uq7y1g+VwEBczqpqcq6y6pLu3WDPK,iv:WYMJbDSAX8EEj3VlrQ6mvUPEQw18wLXWdNlrxbkbRKM=,tag:6oTk6zXhICRLhyB6jFXduQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBLdlI4SzJVNmxVZFo0dXV3
+            VDZmNGFrSGJSTUhBNjVJcTBpOS9RWGxiVmk4CjhTNUlUWlQ1VVJ5b3ZVRDB2bUd5
+            UXpTUmJ1SmFPbk9xbzMzUEpNeExOU1kKLS0tIDFUUVBybW5mMUJ6SFc5U2JMWEF5
+            NUxTM2h5a0M2SkpjNDMycnVZc2tiOVEKcn/XrRqQ66BRxRxWZpuevj+uDjS+v4rq
+            jTbv9uuzIDnhBPW42F3ZaggQdfrNceWw5m5bSjzWx9XBjI0/6EAZrg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1l6hn6tqssp82508dcmyrg0dcxrzjv04m0xc7apcffly02y9prqlsj3zmt2
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-31T13:25:42Z"
+    mac: ENC[AES256_GCM,data:rmEA8/COhdyZ8TP9eRvVUYJH/09zHNeAivMyqvMEkuXaPdYXQTnnjkSePXxnPChatiUT2vqfWib5s+ahVHr6D0BOVpGVit5qmZhtkt1fOA0MyEMSn0c0eUrku+QWZ/yPRYPjZhoZDxq3D8FwDhHTjjh/WVVvg3ad7W/2alPmroM=,iv:eS9lDsncieFSEat2eQu55tZmYV25S1P8wwp/IGszygQ=,tag:QyypRkgh4nP03oIkOOTLWQ==,type:str]
+    version: 3.13.3

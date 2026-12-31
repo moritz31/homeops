@@ -6,6 +6,16 @@ namespace: openhands
 resources:
   - ./helmrelease.yaml
   - ./httproute.yaml
+  - ./pr-triage/cronjob.yaml
+  - ./pr-triage/github-token.sops.yaml
+configMapGenerator:
+  - name: openhands-pr-triage
+    files:
+      - ./pr-triage/package.json
+      - ./pr-triage/package-lock.json
+      - ./pr-triage/triage.py
+      - ./pr-triage/review.md
+      - ./pr-triage/review.schema.json
 labels:
   - pairs:
       app.kubernetes.io/name: openhands

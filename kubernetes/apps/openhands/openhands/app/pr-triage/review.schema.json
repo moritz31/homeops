@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["difficulty", "summary", "adjustments", "uncertainty", "sources", "cves"],
+  "properties": {
+    "difficulty": {"type": "string", "enum": ["easy", "moderate", "hard", "unknown"]},
+    "summary": {"type": "string"},
+    "adjustments": {"type": "array", "items": {"type": "string"}},
+    "uncertainty": {"type": "string"},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "cves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "impact", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"type": "string", "enum": ["fixed", "remaining", "introduced"]},
+          "impact": {"type": "string"},
+          "source": {"type": "string"}
+        }
+      }
+    }
+  }
+}
