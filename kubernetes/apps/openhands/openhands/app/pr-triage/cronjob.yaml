@@ -57,7 +57,7 @@ spec:
                   subPath: pr-triage-npm
           containers:
             - name: triage
-              image: ghcr.io/openhands/agent-canvas:1.60.0
+              image: ghcr.io/openhands/agent-canvas:1.60.1
               command: ["python3", "-I", "-u", "/review/triage.py"]
               args: ["--apply"]
               env:
