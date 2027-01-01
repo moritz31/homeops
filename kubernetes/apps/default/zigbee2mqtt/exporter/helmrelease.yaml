@@ -23,7 +23,7 @@ spec:
   values:
     image:
       repository: docker.io/kpetrem/mqtt-exporter
-      tag: latest@sha256:aa89ed7482d6801c70fb00ed32b7642243c057fbda6e53542f941a0634a1a75b
+      tag: latest@sha256:8428968073d08be4ce1fc4cc5c3edb343e08f04abf70de41788023c2452563d3
     env:
       LOG_LEVEL: DEBUG
       LOG_MQTT_MESSAGE: "True"
